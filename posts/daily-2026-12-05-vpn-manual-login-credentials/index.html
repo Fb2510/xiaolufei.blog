@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VPN 账号能登录，手动连接却提示密码错误怎么办？ · 小路带你飞</title>
+<meta name="description" content="VPN 官网能登录但 OpenVPN 手动连接提示密码错误，可能是填错了凭据类型。本文结合 Proton VPN 和 NordVPN 官方说明，介绍专用用户名密码的查找方法及后续排查步骤。">
+<meta name="keywords" content="VPN手动连接,OpenVPN密码错误,VPN服务凭据,AUTH_FAILED">
+<meta name="robots" content="index,follow,max-image-preview:large"><link rel="canonical" href="https://xiaolufei.blog/posts/daily-2026-12-05-vpn-manual-login-credentials/">
+<meta property="og:title" content="VPN 账号能登录，手动连接却提示密码错误怎么办？">
+<meta property="og:description" content="VPN 官网能登录但 OpenVPN 手动连接提示密码错误，可能是填错了凭据类型。本文结合 Proton VPN 和 NordVPN 官方说明，介绍专用用户名密码的查找方法及后续排查步骤。">
+<meta property="og:url" content="https://xiaolufei.blog/posts/daily-2026-12-05-vpn-manual-login-credentials/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="小路带你飞">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://xiaolufei.blog/assets/media/d0e1710a-9c8b-4762-9357-b618425279cf.png"><meta property="og:image:alt" content="小路带你飞">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="VPN 账号能登录，手动连接却提示密码错误怎么办？">
+<meta name="twitter:description" content="VPN 官网能登录但 OpenVPN 手动连接提示密码错误，可能是填错了凭据类型。本文结合 Proton VPN 和 NordVPN 官方说明，介绍专用用户名密码的查找方法及后续排查步骤。">
+<meta name="twitter:image" content="https://xiaolufei.blog/assets/media/d0e1710a-9c8b-4762-9357-b618425279cf.png">
+<meta name="author" content="小路带你飞"><meta property="article:published_time" content="2026-12-05T09:08:43&#43;08:00"><meta property="article:modified_time" content="2026-12-05T09:08:45&#43;08:00">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@id":"https://xiaolufei.blog/posts/daily-2026-12-05-vpn-manual-login-credentials/#article","@type":"BlogPosting","author":{"@type":"Person","name":"小路带你飞"},"dateModified":"2026-12-05T09:08:45+08:00","datePublished":"2026-12-05T09:08:43+08:00","description":"VPN 官网能登录但 OpenVPN 手动连接提示密码错误，可能是填错了凭据类型。本文结合 Proton VPN 和 NordVPN 官方说明，介绍专用用户名密码的查找方法及后续排查步骤。","headline":"VPN 账号能登录，手动连接却提示密码错误怎么办？","inLanguage":"zh-CN","mainEntityOfPage":{"@id":"https://xiaolufei.blog/posts/daily-2026-12-05-vpn-manual-login-credentials/","@type":"WebPage"},"url":"https://xiaolufei.blog/posts/daily-2026-12-05-vpn-manual-login-credentials/"},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","item":"https://xiaolufei.blog/","name":"小路带你飞","position":1},{"@type":"ListItem","item":"https://xiaolufei.blog/posts/daily-2026-12-05-vpn-manual-login-credentials/","name":"VPN 账号能登录，手动连接却提示密码错误怎么办？","position":2}]}]}</script>
+
+<script>(()=>{let mode='system';try{const saved=localStorage.getItem('reader-theme');if(['system','light','dark'].includes(saved))mode=saved}catch{}const root=document.documentElement;root.dataset.colorMode=mode;root.classList.toggle('dark',mode==='dark'||(mode==='system'&&matchMedia('(prefers-color-scheme: dark)').matches))})();</script>
+<link rel="stylesheet" href="https://xiaolufei.blog/assets/theme/style.css">
+<link rel="stylesheet" href="https://xiaolufei.blog/assets/theme/advertisements.css">
+<link rel="stylesheet" href="https://xiaolufei.blog/assets/theme/search.css"><script defer src="https://xiaolufei.blog/assets/theme/search.js"></script>
+<link rel="stylesheet" href="https://xiaolufei.blog/assets/theme/layouts.css"><link rel="stylesheet" href="https://xiaolufei.blog/assets/theme/effects.css"><link rel="stylesheet" href="https://xiaolufei.blog/assets/theme/skin.css">
+<link rel="stylesheet" href="https://xiaolufei.blog/assets/theme/viewer.css">
+<link rel="stylesheet" href="https://xiaolufei.blog/assets/theme/reader.css">
+<link rel="icon" href="https://xiaolufei.blog/assets/media/d0e1710a-9c8b-4762-9357-b618425279cf.png">
+<link rel="stylesheet" href="https://xiaolufei.blog/assets/theme/artalk.css"><script defer src="https://xiaolufei.blog/assets/theme/artalk.js"></script>
+<script defer src="https://xiaolufei.blog/assets/theme/theme.js"></script>
+<script defer src="https://xiaolufei.blog/assets/theme/reader.js"></script>
+<script defer src="https://xiaolufei.blog/assets/theme/viewer.js"></script>
+<script defer src="https://xiaolufei.blog/assets/theme/image-viewer.js"></script>
+
+<script defer src="https://xiaolufei.blog/assets/theme/interactions.js"></script>
+
+<meta name="msvalidate.01" content="3D562902FFD6655EA5B649095B7D8365" />
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-9NJRJJ7T9S"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-9NJRJJ7T9S');
+</script>
+
+<script defer src="https://xiaolufei.blog/assets/xblog/google-analytics.js" data-xblog-google-analytics="G-9NJRJJ7T9S" data-site-hosts="www.xiaolufei.blog,xiaolufei.blog"></script></head>
+
+<body class="reader-page theme-paper article-page">
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="site-header">
+<div class="header-inner">
+<a class="brand" href="https://xiaolufei.blog/"><img src="https://xiaolufei.blog/assets/media/d0e1710a-9c8b-4762-9357-b618425279cf.png" alt="" width="38" height="38"><span>小路带你飞</span></a>
+<nav id="site-navigation" aria-label="站点导航"><a href="https://xiaolufei.blog/">首页</a></nav>
+<a class="search-toggle" href="https://xiaolufei.blog/search/" data-open-dialog="search-dialog" aria-haspopup="dialog" aria-controls="search-dialog" aria-label="搜索" title="搜索"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/></svg></a>
+<button id="theme-mode" class="theme-toggle theme-cycle" type="button" aria-label="明暗模式：跟随系统，点击切换为明亮" title="跟随系统 · 点击切换为明亮">
+<svg class="theme-icon-system" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4"/></svg>
+<svg class="theme-icon-moon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.5A8.5 8.5 0 0 1 8.5 3.8 8.5 8.5 0 1 0 20.2 15.5Z"/></svg>
+<svg class="theme-icon-sun" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+</button>
+<span id="theme-mode-status" class="visually-hidden" role="status" aria-live="polite"></span>
+<button id="menu-toggle" class="menu-toggle" type="button" aria-controls="site-navigation" aria-expanded="false" aria-label="打开菜单" title="打开菜单">
+<svg class="menu-icon-open" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+<svg class="menu-icon-close" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg>
+</button>
+</div>
+</header>
+
+<div class="page-viewport article-viewport"><div class="page-scroll article-scroll">
+<main id="main" tabindex="-1" class="paper-workspace theme-workspace theme-article">
+
+<nav class="breadcrumbs" aria-label="面包屑导航"><ol><li><a href="https://xiaolufei.blog/">小路带你飞</a></li><li><span aria-current="page">VPN 账号能登录，手动连接却提示密码错误怎么办？</span></li></ol></nav>
+
+
+<div class="paper-reading"><div class="article-rail">
+<aside class="toc"><div>本篇目录</div><nav aria-label="文章目录"><a class="level-2" href="#heading">先看错误出现在哪一步</a><a class="level-2" href="#heading-1">官网密码和手动连接密码可能不同</a><a class="level-2" href="#heading-2">重新填写时，检查这几个细节</a><a class="level-2" href="#heading-3">凭据核对过，仍然失败怎么办</a></nav></aside>
+<aside class="ad-slot" aria-label="文章相关内容" data-ad-position="article_sidebar" data-pagefind-ignore><a class="ad-card ad-card-mixed" href="https://t.me/oldsix985" target="_blank" rel="sponsored noopener noreferrer" aria-label="广告位（在新标签页打开）" data-ad-link>
+<img class="ad-image" src="https://xiaolufei.blog/assets/media/bf95ebee-f4f9-4363-9a8c-586324a1687a.png" alt="广告位" loading="lazy" decoding="async">
+<div class="ad-copy"><h5>telegraph联系我</h5>
+</div>
+</a></aside></div><div class="paper-leaf">
+<article data-pagefind-body>
+<header class="article-header">
+<div class="eyebrow" data-pagefind-ignore>
+书中一页</div>
+<h1 data-pagefind-meta="title">VPN 账号能登录，手动连接却提示密码错误怎么办？</h1>
+<div class="metadata" data-pagefind-ignore><span>小路带你飞</span><time datetime="2026-12-05T09:08:43&#43;08:00">2026-12-05</time><span><span id="page-views">—</span> 次阅读</span></div>
+<div class="chips" data-pagefind-ignore><a href="https://xiaolufei.blog/categories/jichang-vpn/">机场与VPN</a></div>
+</header>
+<div class="prose"><p>VPN 官网账号能登录，手动连接却提示密码错误，先确认自己填的是哪一套用户名和密码。一些服务会为手动连接单独提供登录资料，把官网密码直接填进去，就可能连接失败。</p>
+<p>本文主要说的是在路由器或第三方客户端里，手动填写账号密码的 OpenVPN 连接。OpenVPN 是一种常见的 VPN 连接方式；第三方客户端，就是由其他团队开发、用来连接服务的软件。</p>
+<h2 id="heading">先看错误出现在哪一步</h2>
+<p>如果连官网账户页都进不去，应先检查官网账号的登录问题。如果官网能进，只有导入配置后的连接报错，就把注意力放在这份手动配置上。</p>
+<p>例如，OpenVPN 出现 AUTH_FAILED，可以先理解为身份核对没有通过。Proton 的说明指出，用错登录资料、输入错误或达到同时连接数量上限，都可能引发相关报错。因此，看到它不能只认定是密码忘了。<a href="https://protonvpn.com/support/vpn-auth-fail-solution">官方认证失败排查说明</a></p>
+<p>先记下完整报错文字和使用的软件名称，这比凭印象反复尝试密码更方便定位问题。</p>
+<h2 id="heading-1">官网密码和手动连接密码可能不同</h2>
+<p>以 Proton VPN 为例，官网和官方应用使用 Proton 账户的登录信息。使用第三方 OpenVPN 客户端时，要填写单独生成的 OpenVPN 用户名和密码。<a href="https://protonvpn.com/support/vpn-login">Proton 登录方式说明</a></p>
+<p>查找时，在浏览器登录 Proton VPN 账户页，进入 Account，也就是账户菜单，再找到 OpenVPN username。复制这个位置提供的用户名和密码，填入手动连接的对应输入框。用户名也要一起核对，不能只换密码、仍然保留原来的邮箱。</p>
+<p>NordVPN 也有用于手动设置的 Service credentials，意思是专门用来连接 VPN 的用户名和密码，中文常称“服务凭据”。它们和 Nord Account 的邮箱、密码不同，用在路由器或第三方应用的手动连接中。<a href="https://support.nordvpn.com/hc/en-us/articles/19685514639633-How-to-find-your-service-credentials-for-manual-NordVPN-setup">NordVPN 官方查找指引</a></p>
+<p>按该指引，登录账户管理页后选择 NordVPN，在 Advanced Settings 中打开 Set up NordVPN manually，再进入 Service credentials。按页面要求完成邮箱验证，然后分别复制用户名和密码。</p>
+<p>这两个例子说明了为什么会“官网能进，客户端连不上”。使用其他服务时，查它自己的手动连接教程，菜单名称和所需资料以该服务为准。</p>
+<h2 id="heading-2">重新填写时，检查这几个细节</h2>
+<p>先确认修改的是当前正在连接的配置，尤其是列表里保存了多个相似名称时。然后清掉旧输入，分别粘贴用户名和密码，注意有没有把前后的空格一起复制进去。Proton 的<a href="https://protonvpn.com/support/login-problems">登录排查指引</a>也提醒检查复制时混入的空格。</p>
+<p>保存后再连接一次，记录错误是否变化。如果刚改过手动连接凭据，还要检查这台设备是否仍保存着旧值。不要把完整密码、配置文件里的私密内容贴进公开群聊或求助截图。</p>
+<h2 id="heading-3">凭据核对过，仍然失败怎么办</h2>
+<p>接着检查配置对应的服务器是否在自己的套餐权限内，以及其他设备是否占用了允许的连接数量。Proton 的上述认证失败指引还建议检查可用服务器和配置文件；具体限制应以自己账户当前显示的规则为准。</p>
+<p>如果确实需要重置 OpenVPN 凭据，先记下哪些设备在使用它。Proton 提醒，重置后，其他使用这套 OpenVPN 密码的设备也需要重新配置。只处理一台电脑，可能让家里的路由器仍拿旧密码重连。<a href="https://protonvpn.com/support/vpn-auth-fail-solution">查看重置影响</a></p>
+<p>还没解决时，可以这样向官方支持描述：</p>
+<blockquote>
+<p>官网账户可以正常登录，路由器使用 OpenVPN，连接时报 AUTH_FAILED。我已从手动设置页面重新复制用户名和密码，并核对了服务器权限。请问还需要检查什么？我可以提供设备型号、软件版本和隐藏私密信息后的错误记录。</p>
+</blockquote>
+<p>保留报错、配置名称和每次修改的记录，下次就能接着排查，而不用把所有密码重新试一遍。</p>
+<p>资料核对日期：2026 年 12 月 5 日。文中品牌仅用于解释官方设置流程。</p>
+</div>
+<div class="article-likes" data-pagefind-ignore>
+<button id="page-like" class="like-button" type="button" aria-pressed="false" aria-describedby="page-like-message" disabled>
+<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+<span id="page-like-label">点赞</span><span id="page-like-count">—</span>
+</button><p id="page-like-message" role="status"></p>
+</div>
+
+<nav class="pagination" aria-label="相邻文章" data-pagefind-ignore><span></span><a href="https://xiaolufei.blog/posts/daily-2026-12-04-ai-excel-formula-check/">下一篇 →</a></nav>
+<section class="comments-section" data-pagefind-ignore><h2>评论</h2><div id="comments"></div></section>
+</article>
+</div></div>
+
+</main>
+</div>
+<button id="back-to-top" class="back-to-top" type="button" aria-label="返回顶部" title="返回顶部" hidden>
+<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h14M12 20V8m-5 5 5-5 5 5"/></svg>
+</button>
+</div>
+
+<footer class="site-footer">
+<nav class="friend-links" aria-label="友情链接"><span class="friend-links-label">友情链接</span><a href="https://t.me/oldsix985" target="_blank" rel="noopener noreferrer">Telegram联系我</a></nav>
+<span>© 2026小路的博客</span>
+</footer>
+
+
+
+<dialog id="search-dialog" class="reader-dialog site-search" aria-labelledby="search-title" data-reader-dialog data-pagefind-ignore>
+<header class="reader-dialog-header"><h2 id="search-title">搜索文章</h2><button class="dialog-close" type="button" data-close-dialog aria-label="关闭搜索" title="关闭搜索">×</button></header>
+<div class="reader-dialog-body">
+
+<div id="site-search-ui" data-module="https://xiaolufei.blog/pagefind/pagefind-component-ui.js" data-stylesheet="https://xiaolufei.blog/pagefind/pagefind-component-ui.css" hidden>
+
+<pagefind-config bundle-path="https://xiaolufei.blog/pagefind/" base-url="https://xiaolufei.blog/" lang="zh-cn" no-worker></pagefind-config>
+<pagefind-input placeholder="搜索文章标题或正文"></pagefind-input>
+<pagefind-summary></pagefind-summary>
+<pagefind-results></pagefind-results>
+</div>
+<p id="search-status" class="search-status" role="status">正在加载搜索…</p>
+<button id="search-retry" class="button" type="button" hidden>重新加载</button>
+
+</div>
+</dialog>
+
+<script id="blog-comments-config" type="application/json">{"comments":true,"likes":true,"locale":"zh-CN","pageKey":"/p/7bf5000c-6651-45a9-ba3a-fa1aea96dccf/","pageTitle":"VPN 账号能登录，手动连接却提示密码错误怎么办？","server":"https://upfqpobmiewm.sealosgzg.site","site":"xblog-c12d4d98-1621-4683-befd-db0fba741ea1","views":true,"viewsBase":0}</script>
+
+</body>
+</html>
