@@ -2,15 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://xiaolufei.blog/</loc>
-    <lastmod>2026-12-13T01:05:12Z</lastmod>
+    <lastmod>2026-12-14T01:02:46Z</lastmod>
   </url>
   <url>
     <loc>https://xiaolufei.blog/categories/ai-tools/</loc>
-    <lastmod>2026-12-12T00:59:46Z</lastmod>
+    <lastmod>2026-12-14T01:02:46Z</lastmod>
   </url>
   <url>
     <loc>https://xiaolufei.blog/categories/ai-tools/page/2/</loc>
-    <lastmod>2026-12-12T00:59:46Z</lastmod>
+    <lastmod>2026-12-14T01:02:46Z</lastmod>
   </url>
   <url>
     <loc>https://xiaolufei.blog/categories/jichang-vpn/</loc>
@@ -34,23 +34,23 @@
   </url>
   <url>
     <loc>https://xiaolufei.blog/page/2/</loc>
-    <lastmod>2026-12-13T01:05:12Z</lastmod>
+    <lastmod>2026-12-14T01:02:46Z</lastmod>
   </url>
   <url>
     <loc>https://xiaolufei.blog/page/3/</loc>
-    <lastmod>2026-12-13T01:05:12Z</lastmod>
+    <lastmod>2026-12-14T01:02:46Z</lastmod>
   </url>
   <url>
     <loc>https://xiaolufei.blog/page/4/</loc>
-    <lastmod>2026-12-13T01:05:12Z</lastmod>
+    <lastmod>2026-12-14T01:02:46Z</lastmod>
   </url>
   <url>
     <loc>https://xiaolufei.blog/page/5/</loc>
-    <lastmod>2026-12-13T01:05:12Z</lastmod>
+    <lastmod>2026-12-14T01:02:46Z</lastmod>
   </url>
   <url>
     <loc>https://xiaolufei.blog/page/6/</loc>
-    <lastmod>2026-12-13T01:05:12Z</lastmod>
+    <lastmod>2026-12-14T01:02:46Z</lastmod>
   </url>
   <url>
     <loc>https://xiaolufei.blog/posts/ai-prompt-templates/</loc>
@@ -258,7 +258,11 @@
   </url>
   <url>
     <loc>https://xiaolufei.blog/posts/daily-2026-12-13-android-vpn-always-on-lockdown/</loc>
-    <lastmod>2026-12-13T01:05:10Z</lastmod>
+    <lastmod>2026-12-14T01:02:46Z</lastmod>
+  </url>
+  <url>
+    <loc>https://xiaolufei.blog/posts/daily-2026-12-14-chatgpt-csv-data-cleaning/</loc>
+    <lastmod>2026-12-14T01:02:41Z</lastmod>
   </url>
   <url>
     <loc>https://xiaolufei.blog/posts/jichang-100gb-data-plan/</loc>
